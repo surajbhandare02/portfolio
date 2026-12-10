@@ -83,6 +83,9 @@ export const education = [
 
 export const socialLinks = [
   { label: 'GitHub', icon: 'github', href: profile.github },
+  { label: 'CodeChef', icon: 'code', href: 'https://www.codechef.com/users/surya_types' },
+  { label: 'LeetCode', icon: 'code', href: 'https://leetcode.com/u/bhandares71/' },
+  { label: 'HackerRank', icon: 'code', href: 'https://www.hackerrank.com/profile/bhandares71' },
   { label: 'LinkedIn', icon: 'linkedin', href: profile.linkedin },
   { label: 'Email', icon: 'mail', href: 'mailto:' + profile.email },
   { label: 'ORCID', icon: 'orcid', href: profile.orcid },
