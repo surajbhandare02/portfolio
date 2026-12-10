@@ -19,7 +19,7 @@ describe('project browsing', () => {
       expect(screen.getByRole('status').textContent).toContain(String(count))
     }
   })
-  it('expands one card’s architecture notes and collapses them again', async () => {
+  it('expands and collapses architecture notes for one card', async () => {
     const user=userEvent.setup()
     render(<Projects request={() => {}}/>)
     const card=screen.getAllByRole('article')[0]
