@@ -1,5 +1,5 @@
 export const profile = {
-  brand: 'surya.code',
+  brand: 'Suraj Bhandare',
   name: 'Suraj Vitthal Bhandare',
   firstNames: 'Suraj Vitthal',
   lastName: 'Bhandare',

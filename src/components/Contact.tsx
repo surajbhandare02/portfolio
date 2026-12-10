@@ -88,7 +88,7 @@ export function Contact({ message, setMessage }: Props) {
       <input type="hidden" name="name" value={hosted.name}/>
       <input type="hidden" name="email" value={hosted.email}/>
       <input type="hidden" name="message" value={hosted.message}/>
-      <input type="hidden" name="_subject" value="surya.code portfolio enquiry"/>
+      <input type="hidden" name="_subject" value="Suraj Bhandare portfolio enquiry"/>
       <button className="button primary" type="submit">Continue with FormSubmit <Icon name="external" size={14}/></button>
     </form>}
   </div></section>

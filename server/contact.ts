@@ -27,7 +27,7 @@ export function productionServices(env: NodeJS.ProcessEnv, transport: typeof fet
     if (!origin) throw new ContactSetupError('The public site URL is missing')
     const response = await transport('https://formsubmit.co/ajax/' + profile.email, {
       method: 'POST', headers: { Accept: 'application/json', 'Content-Type': 'application/json', Referer: origin + '/', Origin: new URL(origin).origin },
-      body: JSON.stringify({ name: data.name, email: data.email, message: data.message, _subject: 'surya.code portfolio enquiry', _url: origin + '/' }),
+      body: JSON.stringify({ name: data.name, email: data.email, message: data.message, _subject: 'Suraj Bhandare portfolio enquiry', _url: origin + '/' }),
       signal: AbortSignal.timeout(9000),
     })
     if (!response.ok) throw new Error('Email relay unavailable')

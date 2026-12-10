@@ -1,4 +1,4 @@
-# surya.code
+# Suraj Bhandare
 
 Suraj Vitthal Bhandare’s Software Developer portfolio. React, TypeScript, Vite, Tailwind CSS, and tree-shaken Lucide icons. The production build renders the portfolio to HTML, then hydrates its interactive controls.
 

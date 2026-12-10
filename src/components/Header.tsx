@@ -3,8 +3,7 @@ import { navigation, profile } from '../data/portfolio'
 import { Icon } from './Icon'
 
 export function Wordmark() {
-  const [name, suffix] = profile.brand.split('.')
-  return <span className="wordmark"><span className="brand-icon"><Icon name="terminal" size={18}/></span><span>{name}<span className="brand-suffix">.{suffix}</span></span></span>
+  return <span className="wordmark"><span className="brand-icon"><Icon name="terminal" size={18}/></span><span>{profile.brand}</span></span>
 }
 
 export function Header() {
