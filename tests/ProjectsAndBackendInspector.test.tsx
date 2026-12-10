@@ -10,7 +10,7 @@ describe('project browsing', () => {
     const user = userEvent.setup()
     render(<Projects request={() => {}}/>)
     const filters = within(screen.getByRole('group',{name:'Filter projects by category'}))
-    for (const [category,count] of [['Full-Stack',3],['Security & Research',1],['Web Apps',1],['All',5]] as const) {
+    for (const [category,count] of [['Full-Stack',2],['All',2]] as const) {
       const button=filters.getByRole('button',{name:category})
       await user.click(button)
       expect(button.getAttribute('aria-pressed')).toBe('true')

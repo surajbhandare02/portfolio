@@ -12,9 +12,9 @@ describe('portfolio data integrity', () => {
     }
     visit(content)
   })
-  it('has five unique projects with real categories, engineering scope and architecture notes', () => {
-    expect(projects).toHaveLength(5)
-    expect(new Set(projects.map(p => p.id)).size).toBe(5)
+  it('has two unique projects with real categories, engineering scope and architecture notes', () => {
+    expect(projects).toHaveLength(2)
+    expect(new Set(projects.map(p => p.id)).size).toBe(2)
     for (const p of projects) {
       expect(categories.slice(1)).toContain(p.category)
       expect((p.stack ?? p.focus)?.length).toBeGreaterThan(0)

@@ -23,9 +23,9 @@ export const navigation = [
   { id: 'contact', label: 'Contact' },
 ] as const
 
-export const categories = ['All', 'Full-Stack', 'Security & Research', 'Web Apps'] as const
+export const categories = ['All', 'Full-Stack'] as const
 export type Category = typeof categories[number]
-export type Cover = 'campus' | 'interior' | 'ledger' | 'security' | 'study'
+export type Cover = 'campus' | 'interior'
 export interface Project {
   id: Cover
   title: string
@@ -51,37 +51,14 @@ export const projects: Project[] = [
     outcome: 'Deployed for the educational trust and its multi-location workflows.',
   },
   {
-    id: 'interior', title: 'Kadambari Store Management', category: 'Full-Stack', status: 'Production Deployment',
+    id: 'interior', title: 'Kadambari Store Management System', category: 'Full-Stack', status: 'Production Deployment',
     summary: 'Client, project, and expense tracking for a Livspace interior design franchise in Solapur.',
     stack: ['React', 'Node.js', 'Express.js', 'Firebase'], live: 'https://kadambariinterio.store',
     context: 'Kadambari Interio needed a single place to follow client work and the expenses attached to its interior design operations.',
     work: ['Developed client and project management views for daily store operations.', 'Connected the React interface to an Express.js backend and Firebase records.', 'Brought transactions and expenses together in a finance dashboard.'],
     outcome: 'Delivered a custom production web application for the Solapur franchise.',
   },
-  {
-    id: 'ledger', title: 'College Fee & Student Management System', category: 'Full-Stack', status: 'Full-Stack Deployment',
-    summary: 'A MERN fee ledger and student records platform for the College of Education for Women, Kurduwadi, with a three-year maintenance contract.',
-    stack: ['MongoDB', 'Express.js', 'React', 'Node.js'],
-    context: 'The college office needed to connect fee collection and payment tracking with student records.',
-    work: ['Developed the student administration interface and fee ledger as a MERN application.', 'Connected payment records to the corresponding student for day-to-day tracking.'],
-    outcome: 'The college awarded an official appreciation letter and a three-year maintenance contract.',
-  },
-  {
-    id: 'security', title: 'Security Web Application', category: 'Security & Research', status: 'Security & Research',
-    summary: 'A vulnerability-focused web application acquired by Nexus Shield Solutions, with related work presented internationally and published in IJSART.',
-    focus: ['Web security', 'Vulnerability assessment'],
-    context: 'This diploma final-year project explored web security and vulnerability assessment through an application and an accompanying research contribution.',
-    work: ['Developed the security-focused application as a diploma project.', 'Presented the related work at the 5th International Techno Societal Conference in December 2024.'],
-    outcome: 'Nexus Shield Solutions acquired the application. The related peer-reviewed research appeared in IJSART in April 2025.',
-  },
-  {
-    id: 'study', title: 'Student OS', category: 'Web Apps', status: 'Web Application',
-    summary: 'A full-stack workspace that turns study sessions into progress records for structured exam preparation.',
-    stack: ['React', 'Express.js', 'Firebase'],
-    context: 'Exam preparation requires a way to review completed study sessions and see which topics still need attention.',
-    work: ['Built a React workspace for recording and reviewing study activity.', 'Used Express.js and Firebase to connect session data with progress tracking.'],
-    outcome: 'A consolidated view of study sessions and preparation progress.',
-  },
+
 ]
 
 export const skills = [
@@ -115,9 +92,6 @@ type Architecture = { model: string; api: string; errors: string; deployment: st
 export const architecture: Record<Cover, Architecture> = {
   campus: { model: 'Student and fee records belong to an institution. Store media object references alongside their owning records.', api: 'Scope student, fee, and certificate operations to the signed-in institution. Authorize media access before issuing an upload URL.', errors: 'Reject records outside the institution scope and handle failed media uploads separately from student updates.', deployment: 'Documented stack: React, Express.js, Firebase, and Cloudflare R2.' },
   interior: { model: 'Connect each client to projects, transactions, and expenses. Derive financial totals from the underlying entries.', api: 'Keep store identity on the server when reading clients and updating project expenses.', errors: 'Validate amounts before writing and keep a failed expense editable for retry.', deployment: 'Documented stack: React, Node.js, Express.js, and Firebase.' },
-  ledger: { model: 'Link each payment to a student ledger. Store money in integer minor units and retain the original entry for reconciliation.', api: 'An idempotency key can distinguish a retried fee payment from a new payment.', errors: 'Reject duplicate keys with conflicting amounts. Commit the ledger change and its audit event together.', deployment: 'Documented stack: MongoDB, Express.js, React, and Node.js.' },
-  security: { model: 'A review record can connect a system, an assessment, and its defensive findings.', api: 'Limit access to assessment results by role and keep sensitive evidence outside public responses.', errors: 'Return a generic authorization error to the caller and retain diagnostic detail in protected logs.', deployment: 'Acquired by Nexus Shield Solutions. The application’s implementation stack has not been disclosed.' },
-  study: { model: 'Associate a study session with a user and a topic. Compute progress from completed sessions.', api: 'Use authenticated session writes and user-scoped progress reads.', errors: 'Validate session duration and distinguish an empty history from a failed read.', deployment: 'Documented stack: React, Express.js, and Firebase.' },
 }
 
 interface Endpoint {
